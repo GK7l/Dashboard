@@ -1,0 +1,21 @@
+<h3>Monthly Attendance Report</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Month</th>
+        <th>Present</th>
+        <th>Absent</th>
+        <th>Leave</th>
+        <th>Half Day</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row["Month"] }}</td>
+        <td>{{ row.get("Present",0) }}</td>
+        <td>{{ row.get("Absent",0) }}</td>
+        <td>{{ row.get("Leave",0) }}</td>
+        <td>{{ row.get("Half Day",0) }}</td>
+    </tr>
+    {% endfor %}
+</table>

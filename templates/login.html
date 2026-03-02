@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Sign in</h3>
+<form method="post" class="mb-3">
+  <div class="mb-2">
+    <input type="text" name="user_id" class="form-control" placeholder="User ID" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Login</button>
+</form>
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+{% if debug_ids %}
+<p class="text-muted">sample ids: {{ debug_ids|join(', ') }}</p>
+{% endif %}
+{% endblock %}

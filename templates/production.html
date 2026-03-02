@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Team Production</h2>
+
+<form class="mb-3">
+  <div class="btn-group" role="group">
+    {% for t in tasks %}
+      <a href="?task={{ t }}" class="btn btn-outline-primary{% if t|lower == selected_task %} active{% endif %}">
+        {{ t }}
+      </a>
+    {% endfor %}
+    <a href="{{ url_for('production') }}" class="btn btn-outline-secondary">All</a>
+  </div>
+</form>
+
+{% if data %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      {% for head in data[0].keys() %}
+        <th>{{ head }}</th>
+      {% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in data %}
+      <tr>
+        {% for val in row.values() %}
+          <td>{{ val }}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">No production records.</p>
+{% endif %}
+{% endblock %}

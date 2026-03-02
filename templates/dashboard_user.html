@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome {{ name }}</h2>
+
+<div class="row mb-4">
+  <div class="col">
+    <h5>Your attendance</h5>
+    <ul>
+      <li>Present: {{ attendance_totals.Present | default(0) }}</li>
+      <li>Absent: {{ attendance_totals.Absent | default(0) }}</li>
+      <li>Leave: {{ attendance_totals.Leave | default(0) }}</li>
+      <li>Half Day: {{ attendance_totals['Half Day'] | default(0) }}</li>
+    </ul>
+    <a href="/attendance" class="btn btn-primary btn-sm">My Attendance</a>
+  </div>
+  <div class="col">
+    <h5>Your production</h5>
+    <p>{{ production_count }} record{{ 's' if production_count!=1 else '' }}</p>
+    <a href="/production" class="btn btn-primary btn-sm">My Production</a>
+  </div>
+</div>
+{% endblock %}

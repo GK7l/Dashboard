@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Analytics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-dark bg-dark px-4">
+    <span class="navbar-brand fw-bold">📊 Office Dashboard</span>
+    <div class="ms-auto d-flex align-items-center gap-2">
+        <!-- Back to dashboard button -->
+        <a href="{{ back_url }}" class="btn btn-outline-light btn-sm">⬅ Dashboard</a>
+        <div class="dropdown">
+            <a class="btn btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" href="#">
+                👤 {{ name }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="/profile">Profile</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<div class="container mt-4">
+
+    <h3>📅 Attendance Analytics Dashboard</h3>
+
+    <!-- DATE FILTER -->
+    <form method="POST" class="row mt-3 align-items-end g-3">
+        <div class="col-md-3">
+            <label class="form-label">Start Date</label>
+            <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">End Date</label>
+            <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary me-2">Filter</button>
+            <a href="/download" class="btn btn-success">⬇ Download Excel</a>
+        </div>
+    </form>
+
+    <!-- TOTAL SUMMARY CARDS -->
+    <div class="row mt-4 text-center g-3">
+        <div class="col-md-3">
+            <div class="card bg-success text-white p-3 shadow-sm">
+                <h5>✅ Present</h5>
+                <h3>{{ present_total }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white p-3 shadow-sm">
+                <h5>❌ Absent</h5>
+                <h3>{{ absent_total }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning p-3 shadow-sm">
+                <h5>🏖 Leave</h5>
+                <h3>{{ leave_total }}</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white p-3 shadow-sm">
+                <h5>🌓 Half Day</h5>
+                <h3>{{ halfday_total }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER ABSENT + LEAVE TABLE -->
+    <h5 class="mt-5">User Wise Absent / Leave Count</h5>
+    <table id="absentTable" class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>User ID</th>
+                <th>Absent</th>
+                <th>Leave</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in absent_leave %}
+            <tr>
+                <td>{{ row["Employee User ID"] }}</td>
+                <td>{{ row["Absent"] }}</td>
+                <td>{{ row["Leave"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- FULL SUMMARY TABLE -->
+    <h5 class="mt-5">Full Attendance Summary</h5>
+    <table id="summaryTable" class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>User ID</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Leave</th>
+                <th>Half Day</th>
+                <th>Total Days</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in full_summary %}
+            <tr>
+                <td>{{ row["Employee User ID"] }}</td>
+                <td>{{ row.get("Present", 0) }}</td>
+                <td>{{ row.get("Absent", 0) }}</td>
+                <td>{{ row.get("Leave", 0) }}</td>
+                <td>{{ row.get("Half Day", 0) }}</td>
+                <td>{{ row["Total Days"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#absentTable').DataTable();
+        $('#summaryTable').DataTable();
+    });
+</script>
+
+</body>
+</html>
